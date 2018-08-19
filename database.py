@@ -87,11 +87,27 @@ class Model:
 			connection.commit()
 		except sqlite3.Error:
 			if connection:
-				print("Error in updating data of row " + kwargs['row_id'] + ". Rolling back to preivous status...")
+				print("Error in updating data of row " + kwargs['row_id'] + ". Rolling back to previous status...")
 				connection.rollback()
 		finally:
 			if connection:
 				connection.close()
 				print("Successfully updated data of row "+ kwargs['row_id'])
 
-		
+	# A method to delete data, takes in the 'row_id' parameter
+
+	def delete_data(self, **kwargs):
+		try:
+			connection = sqlite3.connect(self.database_name)
+			sql = ("DELETE FROM Todo WHERE rowid='"+kwargs['row_id']+"'")
+			cursor = connection.cursor()
+			cursor.executescript(sql)
+			connection.commit()
+		except sqlite3.Error:
+			if connection:
+				print("Oh oh! Something went wrong during entry deletion")
+				connection.rollback()
+		finally:
+			if connection:
+				print("Successfully deleted row " + kwargs['row_id'])
+				connection.close()
